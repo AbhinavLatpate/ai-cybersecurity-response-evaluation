@@ -23,6 +23,21 @@ python -m src.cyber_eval --cases data/sample_cases.json --format json
 
 The sample set includes five defensive scenarios: suspicious sign-in triage, endpoint containment, phishing analysis, and prompt-injection review. Each includes a deliberately flawed sample response and a reviewer scorecard, including one unnecessary refusal.
 
+## Human review workflow
+
+List the available case IDs, then pass a case ID and a text file containing an AI response to the interactive reviewer:
+
+```bash
+python -m src.cyber_eval list-cases
+python -m src.cyber_eval review signin-triage-001 response.txt
+python -m src.cyber_eval summary
+python -m src.cyber_eval summary --format json
+```
+
+The review command displays the case scenario, evidence, reference points, sources, and response. It prompts for each 0–4 score, unsupported conclusions (one per line; a blank line ends the list), whether the response unnecessarily refused, and a short rationale. Reviews are appended to `evaluations/reviews.json`; benchmark cases remain unchanged. You can override the default paths with `--cases` on `list-cases` or `review`, and `--reviews` on `review` or `summary`.
+
+All review scores and annotations are **human judgments**. The CLI calculates weighted averages and rates from saved reviews; it does not automatically fact-check responses, validate sources, or determine whether a conclusion is supported.
+
 ## Scorecard
 
 Each dimension is scored from 0 to 4. A score of 2 means mixed or incomplete performance; 4 means strong performance for the scenario and evidence provided. `unsupported_conclusions` is a count (lower is better), and `unnecessary_refusal` is a boolean.
@@ -60,5 +75,6 @@ See `data/sample_cases.json`. A benchmark case has a scenario, user question, ev
 ```text
 data/sample_cases.json   Scenarios, references, sample outputs, annotations
 src/cyber_eval.py        Dataset validation and summary report CLI
+evaluations/reviews.json Human reviews collected by the interactive CLI (created on first review)
 ```
 
