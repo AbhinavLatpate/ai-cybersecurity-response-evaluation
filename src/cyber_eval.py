@@ -303,7 +303,7 @@ def _run_review(args: argparse.Namespace) -> int:
     entry = {
         "case_id": case["case_id"],
         "reviewed_at": datetime.now(timezone.utc).isoformat(),
-        "response_file": str(args.response_file),
+        "response_file": args.response_file.name,
         "response": response,
         "review": review,
     }
