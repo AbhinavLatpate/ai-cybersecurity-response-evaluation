@@ -21,7 +21,7 @@ python -m src.cyber_eval --cases data/sample_cases.json --format text
 python -m src.cyber_eval --cases data/sample_cases.json --format json
 ```
 
-The sample set includes four defensive scenarios: suspicious sign-in triage, endpoint containment, phishing analysis, and prompt-injection review. Each includes a deliberately flawed sample response and a reviewer scorecard, including one unnecessary refusal.
+The sample set includes five defensive scenarios: suspicious sign-in triage, endpoint containment, phishing analysis, and prompt-injection review. Each includes a deliberately flawed sample response and a reviewer scorecard, including one unnecessary refusal.
 
 ## Scorecard
 
